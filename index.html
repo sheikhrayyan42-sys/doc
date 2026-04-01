@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Noorulain Mansoor | Medical Professional</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a; /* Slate 900 */
+            --secondary: #1e293b; /* Slate 800 */
+            --accent: #0ea5e9; /* Sky 500 */
+            --accent-soft: rgba(14, 165, 233, 0.1);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Background Animation */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.05) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .nav-brand span { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, var(--secondary) 0%, var(--primary) 100%);
+        }
+
+        .status-tag {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: var(--text-dim);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #0ea5e9;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Section Styling */
+        section { padding: 100px 10%; }
+        .section-title {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title .underline {
+            width: 60px; height: 4px; background: var(--accent); margin: 0 auto;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        /* Rotation Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            border: 1px solid var(--card-border);
+        }
+
+        /* Experience Timeline */
+        .exp-item {
+            border-left: 2px solid var(--accent);
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .exp-item::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .exp-date { color: var(--accent); font-weight: 700; margin-bottom: 5px; }
+        .exp-item h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .exp-location { color: var(--text-dim); font-style: italic; margin-bottom: 10px; }
+
+        /* Footer */
+        footer {
+            padding: 80px 10%;
+            background: #020617;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .contact-item {
+            color: var(--text-dim);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .hero { padding: 0 5%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-brand">DR. <span>NOORULAIN</span></div>
+        <div class="cta-group">
+            <a href="#contact" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="status-tag">Available for Clinical Opportunities</div>
+        <h1>Healing with <span style="color: var(--accent);">Precision.</span></h1>
+        <p>A dedicated Physician from Dow University of Health Sciences, specializing in Emergency Medicine, ICU, and Gynecology. Committed to excellence in critical patient management and healthcare documentation.</p>
+        <div class="cta-group">
+            <a href="#experience" class="btn btn-primary">View Experience</a>
+            <a href="#specialties" class="btn" style="border: 1px solid var(--card-border);">Clinical Skills</a>
+        </div>
+    </header>
+
+    <section id="specialties">
+        <div class="section-title">
+            <h2>Clinical Expertise</h2>
+            <div class="underline"></div>
+        </div>
+        <div class="grid">
+            <div class="glass-card">
+                <i class="fa-solid fa-truck-medical"></i>
+                <h3>Emergency Medicine</h3>
+                <p>Managed critical ER cases at OM Hospital, performing urgent life-saving medical procedures and diagnostics.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa-solid fa-hospital-user"></i>
+                <h3>ICU & NICU Specialist</h3>
+                <p>Comprehensive monitoring of vitals and advanced care for critical adult and neonatal patients at Khyber Medical Centre.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa-solid fa-person-breastfeeding"></i>
+                <h3>Gynecology Care</h3>
+                <p>Specialized patient management and treatment within Gynecology OPDs and Wards, focused on maternal health.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background: rgba(0,0,0,0.2);">
+        <div class="section-title">
+            <h2>Professional Record</h2>
+            <div class="underline"></div>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            
+            <div class="exp-item">
+                <div class="exp-date">Nov 2025 - Mar 2025</div>
+                <h3>Resident Medical Officer (RMO)</h3>
+                <div class="exp-location">OM Hospital - Emergency Department</div>
+                <p>Leading emergency response, assisting in urgent surgeries, and managing patient stabilization in high-pressure environments.</p>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-date">Jan 2024 - Oct 2025</div>
+                <h3>RMO (ICU / NICU / Gynecology)</h3>
+                <div class="exp-location">Khyber Medical Centre / MIC Gynecology</div>
+                <p>Responsible for critical care monitoring, neonatal support, and documentation of recovery milestones.</p>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-date">May 2022 - Dec 2024</div>
+                <h3>Medical Trainee (Clinical Rotations)</h3>
+                <div class="exp-location">Civil Hospital Karachi</div>
+                <div class="tags">
+                    <span class="tag">Internal Medicine</span>
+                    <span class="tag">General Surgery</span>
+                    <span class="tag">Pediatrics</span>
+                    <span class="tag">Nephrology</span>
+                    <span class="tag">Urology</span>
+                    <span class="tag">Dermatology</span>
+                    <span class="tag">ENT</span>
+                    <span class="tag">Orthopedics</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="grid">
+            <div class="glass-card" style="text-align: center;">
+                <i class="fa-solid fa-shield-virus"></i>
+                <h3>Social Responsibility</h3>
+                <p>Extensive experience in <strong>Flood Relief Operations</strong> and Medical Camps, delivering primary care to vulnerable communities in emergency zones.</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <i class="fa-solid fa-file-medical"></i>
+                <h3>Health Admin</h3>
+                <p>Proficient in healthcare administration, medical record keeping, and coordinating with multidisciplinary surgical teams.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Connect with Dr. Noorulain</h2>
+        <p style="color: var(--text-dim); margin-bottom: 20px;">Open for clinical roles, research collaborations, and professional consultations.</p>
+        
+        <div class="contact-info">
+            <a href="mailto:noorulainmansoor33@gmail.com" class="contact-item">
+                <i class="fa-solid fa-envelope"></i> noorulainmansoor33@gmail.com
+            </a>
+            <a href="tel:+923322354624" class="contact-item">
+                <i class="fa-solid fa-phone"></i> +92 332 2354624
+            </a>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i> Karachi, Pakistan
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; font-size: 0.8rem; color: var(--text-dim);">
+            © 2026 Dr. Noorulain Mansoor. Professional Medical Portfolio.
+        </div>
+    </footer>
+
+    <script>
+        // Simple reveal animation on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .exp-item').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(20px)";
+            el.style.transition = "all 0.6s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
